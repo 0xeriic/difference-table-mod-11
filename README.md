@@ -2,7 +2,7 @@
 
 **Eric Andrei Pupaza Mateica** · [ORCID 0009-0002-7693-8196](https://orcid.org/0009-0002-7693-8196) · Escuela de Ingeniería y Arquitectura (EINA), Universidad de Zaragoza
 
-Preprint: Zenodo DOI pending.
+Preprint: [doi:10.5281/zenodo.24733901](https://doi.org/10.5281/zenodo.24733901)
 
 ## Results
 
@@ -72,4 +72,4 @@ This research was carried out with substantial assistance from AI systems (Anthr
 
 ## Citation
 
-> E. A. Pupaza Mateica, *Difference tables that never vanish modulo 11*, preprint, 2026.
+> E. A. Pupaza Mateica, *Difference tables that never vanish modulo 11*, Zenodo preprint, 2026, doi:10.5281/zenodo.24733901.

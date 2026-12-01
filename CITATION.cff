@@ -9,6 +9,7 @@ authors:
 type: software
 license: MIT
 repository-code: "https://github.com/0xeriic/difference-table-mod-11"
+doi: "10.5281/zenodo.24733901"
 date-released: "2026-12-02"
 preferred-citation:
   type: article
@@ -17,6 +18,7 @@ preferred-citation:
     - family-names: "Pupaza Mateica"
       given-names: "Eric Andrei"
       orcid: "https://orcid.org/0009-0002-7693-8196"
+  doi: "10.5281/zenodo.24733901"
   year: 2026
   publisher:
     name: "Zenodo"
