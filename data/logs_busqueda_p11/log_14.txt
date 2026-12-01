@@ -1,0 +1,43 @@
+p 11 N 600 E 80 tau 60 split 7 modulus 16 id 14
+roots 112801 selected 7050 nodes 11197754880
+leaves 539860 next_leaves 540830
+prefixes 386317 extending_prefixes 386317 missing 0
+failed_bm 0 max_order 25 noninvertible 0 max_preperiod 11 preperiod_above_tau 0
+LC 1 4
+LC 2 32
+LC 3 186
+LC 4 360
+LC 5 1277
+LC 6 1076
+LC 7 1641
+LC 8 3507
+LC 9 8566
+LC 10 22878
+LC 11 176677
+LC 12 67491
+LC 13 6048
+LC 14 6890
+LC 15 6790
+LC 16 7550
+LC 17 7776
+LC 18 8732
+LC 19 8998
+LC 20 12058
+LC 21 10365
+LC 22 26858
+LC 23 512
+LC 24 23
+LC 25 22
+preperiod 0 262609
+preperiod 1 38911
+preperiod 2 5826
+preperiod 3 6485
+preperiod 4 6658
+preperiod 5 7285
+preperiod 6 7574
+preperiod 7 8645
+preperiod 8 9052
+preperiod 9 10257
+preperiod 10 10554
+preperiod 11 12461
+seconds 1098.89

@@ -1,0 +1,9 @@
+*.o
+*.out
+*.exe
+*.aux
+*.log
+*.blg
+*.pkl
+*.bin
+__pycache__/

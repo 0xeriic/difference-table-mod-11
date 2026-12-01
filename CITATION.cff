@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint."
+title: "Difference tables that never vanish modulo 11"
+authors:
+  - family-names: "Pupaza Mateica"
+    given-names: "Eric Andrei"
+    orcid: "https://orcid.org/0009-0002-7693-8196"
+    affiliation: "Universidad de Zaragoza"
+type: software
+license: MIT
+repository-code: "https://github.com/0xeriic/difference-table-mod-11"
+date-released: "2026-12-02"
+preferred-citation:
+  type: article
+  title: "Difference tables that never vanish modulo 11"
+  authors:
+    - family-names: "Pupaza Mateica"
+      given-names: "Eric Andrei"
+      orcid: "https://orcid.org/0009-0002-7693-8196"
+  year: 2026
+  publisher:
+    name: "Zenodo"

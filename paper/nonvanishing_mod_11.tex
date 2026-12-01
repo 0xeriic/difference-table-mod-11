@@ -1,0 +1,254 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\LC}{\operatorname{LC}}
+
+\title[Difference tables that never vanish modulo 11]{Difference tables that never vanish modulo 11}
+\author{Eric Andrei Pupaza Mateica}
+\address{Escuela de Ingenier\'ia y Arquitectura (EINA), Universidad de Zaragoza, Spain}
+\thanks{ORCID: 0009-0002-7693-8196}
+\date{December 2026}
+
+\emergencystretch=2em
+\begin{document}
+
+\begin{abstract}
+A sequence over $\F_p$ is nowhere vanishing (NV) if no entry of its difference table is zero. In a previous paper we classified the infinite NV sequences for $p\le7$ and conjectured that for every odd prime $p$ they are all eventually periodic. We prove this conjecture for $p=11$ and determine the set $X_{11}$ of NV sequences over $\F_{11}$ exactly. There are $61\,487\,960$ of them, $41\,784\,360$ of which are purely periodic. Every one of them is periodic from the index $11$ on and satisfies there a linear recurrence of order at most $25$. Their minimal periods are $2,3,4,5,6,10,12,15,20,22,30,40,55,60,66,110,120,190,266$ and $798$. The number of NV words of length $n$ over $\F_{11}$ is bounded in $n$, and its maximum is $229\,321\,090\,360$, at $n=22$. The proof is computer-assisted. Because of the period $798$, the Fine--Wilf argument used for $p\le7$ would need words of length about $1750$. We replace periods by linear complexity and the Fine--Wilf theorem by Massey's theorem on shift-register synthesis, which needs words of length $600$. The periods $266$ and $798$ come from the recurrence $u_{i+12}=u_{i+1}-u_i$ and its reversal, and most sequences of period $120$ come from $u_{i+11}=u_i-u_{i+1}$ and its reversal. We show that for every prime $p\ge5$ the roots of $t^{p+1}-t+1$ lie in $\F_{p^3}$, because the Frobenius acts on them as the M\"obius map $z\mapsto1-1/z$ of order $3$, and that the roots of $t^p+t-1$ lie in $\F_{p^2}$. So the solutions of these recurrences have periods dividing $p^3-1$ and $p^2-1$. For $p=11$ the nonzero solutions of the first recurrence all have period $266$, and for $p=7$ the analogous periods are $114$ and $48$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $S$ be the shift on sequences over $\F_p$, $(Su)_i=u_{i+1}$, and $T=S-I$ the difference operator. Row $k$ of the difference table of $u$ is $T^ku$. Following \cite{M}, a finite or infinite sequence $u$ over $\F_p$ is \emph{nowhere vanishing} (NV) if $(T^ku)_i\ne0$ for all $k\ge0$ and all $i$ for which the entry is defined. An integer sequence $x$ has no entry divisible by $p$ in the rows $k\ge1$ of its difference table if and only if $\Delta x\bmod p$ is NV. Let $X_p$ be the set of infinite (one-sided) NV sequences over $\F_p$, $\mathrm{Per}_p\subseteq X_p$ the purely periodic ones, and $a_p(n)$ the number of NV words of length $n$. The set $X_p$ is invariant under $S$, $T$ and multiplication by $\F_p^\times$.
+
+In \cite{M} we proved that for $p\in\{3,5,7\}$ every NV sequence is eventually periodic and $X_p$ is finite, with $|X_3|=2$, $|X_5|=40$ and $|X_7|=59\,604$. For $p=2$ there are no NV words of length $2$. We also conjectured that every NV sequence is eventually periodic, and that $a_p(n)$ is bounded, for every odd prime $p$ \cite[Conjectures~1.7 and~1.8]{M}. Here we settle the case $p=11$.
+
+\begin{theorem}\label{thm:main}
+Let $p=11$.
+\begin{enumerate}
+\item Every NV sequence $u$ over $\F_{11}$ is eventually periodic. More precisely, $u_{11},u_{12},\dots$ satisfies a linear recurrence of order at most $25$ whose characteristic polynomial has nonzero constant term, and $u$ is purely periodic from some index $t\le11$ on.
+\item $|X_{11}|=61\,487\,960$ and $|\mathrm{Per}_{11}|=41\,784\,360$. The minimal periods of the purely periodic sequences, and the number of sequences with each period, are given in Table~\ref{tab:p11}. The eventually periodic sequences that are not purely periodic have preperiods $1,\dots,11$, with
+\begin{gather*}
+6\,186\,880,\ 946\,800,\ 1\,036\,200,\ 1\,065\,900,\ 1\,170\,620,\\
+1\,215\,280,\ 1\,376\,100,\ 1\,424\,940,\ 1\,617\,880,\ 1\,686\,740,\ 1\,976\,260
+\end{gather*}
+sequences respectively.
+\item For every NV word $w$ of length $600$ over $\F_{11}$, the prefix $w_0\cdots w_{519}$ is the prefix of a (unique) sequence of $X_{11}$.
+\item $a_{11}(n)$ is bounded in $n$. More precisely, $a_{11}(n)\le261\,|X_{11}|=16\,048\,357\,560$ for $n\ge600$, and $\max_na_{11}(n)=a_{11}(22)=229\,321\,090\,360$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\caption{Purely periodic NV sequences over $\F_{11}$ by minimal period. ``Shift type'' counts those with $Tu=cS^ju$ for some $c\in\F_{11}^\times$ and $j\ge0$ (\cite[Theorem~1.4(2)]{M}). The last column gives a most frequent minimal polynomial of the linear recurrence satisfied by $u$ (ties broken arbitrarily); $\Phi_6=t^2-t+1$.}\label{tab:p11}
+\small\begin{tabular}{rrrl}
+\toprule
+period & number & shift type & typical minimal polynomial over $\F_{11}$\\
+\midrule
+2 & 90 & 10 & $t^2-1$\\
+3 & 480 & 0 & $t^3-1$\\
+4 & 560 & 0 & $(t-1)(t^2+1)$\\
+5 & 940 & 140 & $(t-1)(t-3)(t-9)$ (one of two tied)\\
+6 & 4\,800 & 90 & $t^6-1$\\
+10 & 619\,040 & 1\,840 & $t^{10}-1$\\
+12 & 4\,479\,720 & 0 & $t^{12}-1$\\
+15 & 120 & 0 & $t^2-2t+4$ or $t^2+5t+3$\\
+20 & 6\,120 & 0 & $(t^2-1)(t^2-2)(t^2+5)$\\
+22 & 15\,586\,780 & 0 & $t^{22}-1=(t-1)^{11}(t+1)^{11}$\\
+30 & 22\,530 & 300 & $(t^{10}-1)\Phi_6$\\
+40 & 4\,320 & 1\,760 & $(t^2-5)(t^2-t-5)$ (one of several tied)\\
+55 & 4\,320\,580 & 0 & $(t-a)^{11}$ with $a\in\{3,4,5,9\}$ of order $5$\\
+60 & 1\,920 & 1\,440 & $(t-2)\Phi_6(t^2-3t+3)$ (one of two tied)\\
+66 & 2\,776\,620 & 0 & $\Phi_6^{11}$\\
+110 & 4\,394\,720 & 0 & $(t-2)^{11}$ or $(t-6)^{11}$\\
+120 & 2\,493\,600 & 2\,493\,600 & $t^{11}+t-1$ or $t^{11}-t^{10}-1$\\
+190 & 1\,140 & 1\,140 & an irreducible cubic, e.g.\ $t^3+2t^2-t+5$\\
+266 & 7\,046\,340 & 7\,046\,340 & $t^{12}-t+1$ or $t^{12}-t^{11}+1$\\
+798 & 23\,940 & 23\,940 & $\Phi_6\,(t^{12}-t+1)$ or $\Phi_6\,(t^{12}-t^{11}+1)$\\
+\midrule
+total & 41\,784\,360 & 9\,570\,600 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The periods $22,55,66,110$ are divisible by $11$. As for the periods $14,21,42$ when $p=7$ \cite{M}, the corresponding sequences are not semisimple: their minimal polynomials have repeated irreducible factors. Most often the multiplicity is the maximal one, $11$, but not always. For instance, the minimal polynomial is $\Phi_6^{10}$ for $268\,620$ sequences of period $66$. Theorem~\ref{thm:main}(1) gives a uniform preperiod bound, but the sequences that are not purely periodic are numerous: almost a third of $X_{11}$. Their eventual periods are $5,6,10,30,40,55,60,66,110,120$.
+
+For $p=11$ the number of NV words of length $n$ begins
+\[
+10,\ 90,\ 730,\ 5\,340,\ 35\,250,\ 209\,950,\ 1\,128\,010,\ 5\,467\,260,\ 23\,902\,610,\ 94\,245\,890,\ \dots
+\]
+By Theorem~\ref{thm:main}(4) its maximum over all $n$ is $a_{11}(22)=229\,321\,090\,360$. It falls to $a_{11}(40)=104\,345\,470$, and $a_{11}(600)=86\,066\,700$, $a_{11}(601)=86\,082\,620$. In terms of integer sequences, Theorem~\ref{thm:main} says the following. If no entry of the difference table of $x\in\Z^{\N}$ in the rows $k\ge1$ is divisible by $11$, then $\Delta x\bmod 11$ is one of the $61\,487\,960$ sequences of $X_{11}$. In particular it is periodic from the index $11$ on, with one of the periods of Table~\ref{tab:p11}.
+
+\subsection*{The method}
+The proof for $p\le7$ in \cite{M} rests on the Fine--Wilf theorem \cite{FW}. If every NV word of a fixed length $N$ has a period $P$ with $2P$ at most the length of a central window, then every NV sequence is eventually periodic. For $p=11$ some NV sequences have period $798$, so the windows would have to be longer than $1596$ and the words about $1750$ letters long. We replace the period by the \emph{linear complexity}, that is the length of a shortest linear recurrence, and the Fine--Wilf theorem by Massey's theorem on shift-register synthesis \cite{Ma}. The period-$798$ sequences satisfy recurrences of order $14$. All NV words of length $600$ have linear complexity at most $25$ on the window $[60,520)$, far below the threshold $230$ (Section~\ref{sec:comp}). A second computation, a closure argument under $S$ and $T$, then shows that every candidate is genuinely NV, which gives $X_{11}$ exactly (Section~\ref{sec:closure}).
+
+\subsection*{Two families of recurrences}
+All the $7\,046\,340$ sequences of period $266$ satisfy either $u_{i+12}=u_{i+1}-u_i$ or its reversal $u_{i+12}=u_{i+11}-u_i$, half each. For $p=7$ the sequences of the largest period $114$ include the $1\,938$ NV solutions of $u_{i+8}=u_{i+1}-u_i$ \cite{M}. In Section~\ref{sec:family} we show that for every prime $p\ge5$ the roots of $t^{p+1}-t+1$ lie in $\F_{p^3}$, so every solution of $u_{i+p+1}=u_{i+1}-u_i$ has period dividing $p^3-1$. For $p=11$, $266=2\cdot7\cdot19$ divides $11^3-1=1330$, and every nonzero solution of $u_{i+12}=u_{i+1}-u_i$ has period exactly $266$. For $p=7$, $114=2\cdot3\cdot19$ divides $7^3-1=342$. Similarly, the roots of $t^p+t-1$ lie in $\F_{p^2}$. Of the $2\,493\,600$ sequences of period $120=11^2-1$, all but $3\,360$ satisfy $u_{i+11}=u_i-u_{i+1}$ or its reversal; for $p=7$ this is the period $48=7^2-1$.
+
+\section{Linear complexity and a Fine--Wilf type lemma}\label{sec:lemma}
+
+A \emph{linear feedback shift register} (LFSR) of length $L\ge0$ is a vector $(c_1,\dots,c_L)\in\F_p^L$. Some $c_j$, including $c_L$, may vanish. It \emph{generates} the finite or infinite sequence $s_a,s_{a+1},\dots$ if
+\[
+s_j+c_1s_{j-1}+\dots+c_Ls_{j-L}=0\qquad\text{for all $j$ with $a+L\le j$ in the range of $s$.}
+\]
+The \emph{linear complexity} $\LC(s)$ of a finite sequence $s$ is the least length of an LFSR generating it. It is computed by the Berlekamp--Massey algorithm \cite{B,Ma}. If an LFSR generates $s_a,\dots,s_b$, it generates every factor $s_{a'},\dots,s_{b'}$ with $a\le a'\le b'\le b$.
+
+\begin{lemma}[Massey {\cite[Theorem~1]{Ma}}]\label{lem:massey}
+If an LFSR of length $L$ generates $s_0,\dots,s_{n-1}$ but not $s_0,\dots,s_n$, then every LFSR generating $s_0,\dots,s_n$ has length at least $n+1-L$.
+\end{lemma}
+
+The next lemma is standard; we include its short proof.
+
+\begin{lemma}\label{lem:unique}
+Let $s=(s_i)_{i\ge a}$ and $s'=(s'_i)_{i\ge a}$ be generated by LFSRs of lengths $L$ and $L'$. If $s_i=s'_i$ for $a\le i<a+L+L'$, then $s=s'$.
+\end{lemma}
+
+\begin{proof}
+Suppose not and let $n$ be the least index with $s_n\ne s'_n$, so $n\ge a+L+L'$. The LFSR of $s$ generates $z=(s_a,\dots,s_n)$. The LFSR of $s'$ generates $(s_a,\dots,s_{n-1})$, since this is $(s'_a,\dots,s'_{n-1})$. It does not generate $z$, because it forces the value $s'_n\ne s_n$ at position $n\ge a+L'$. By Lemma~\ref{lem:massey}, applied to $z$ (whose last index is $n-a$), $L\ge n-a+1-L'\ge L+1$, a contradiction.
+\end{proof}
+
+For a word or sequence $u$ write $u[a,b)=u_a\cdots u_{b-1}$.
+
+\begin{lemma}\label{lem:window}
+Let $N>E+\tau\ge0$ and $M=N-E-\tau$. Suppose every NV word $w$ of length $N$ over $\F_p$ satisfies $2\LC(w[\tau,N-E))<M$. Let $u$ be an NV sequence, finite of length $n\ge N$ or infinite (then put $n=\infty$), and let $C$ be a shortest LFSR generating $u[\tau,N-E)$. Then $C$ generates $u[\tau,n-E)$.
+\end{lemma}
+
+\begin{proof}
+Let $L_0$ be the length of $C$, so $2L_0<M$. For $0\le i$ with $i+N\le n$ the factor $u[i,i+N)$ is an NV word (every entry of its difference table is an entry of that of $u$), so $W_i=u[i+\tau,i+N-E)$, which has length $M$, satisfies $2\LC(W_i)<M$. We show by induction on $i$ that $C$ generates $u[\tau,i+N-E)$. This holds for $i=0$. Assume it for $i$, with $i+1+N\le n$, and suppose $C$ does not generate $u[\tau,i+1+N-E)$. Then the relation of $C$ fails at the position $j=i+N-E$. Since $L_0\le M-1$, the positions $j-L_0,\dots,j$ lie in the window of $W_{i+1}$. So $C$ generates $W_{i+1}$ except its last letter, and fails on the last letter. Lemma~\ref{lem:massey} gives $\LC(W_{i+1})\ge M-L_0>M/2$, contradicting $2\LC(W_{i+1})<M$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:window} is the analogue of \cite[Lemma~4.1]{M} with linear complexity in place of periods. A word of period $P$ has linear complexity at most $P$, often much less, so Lemma~\ref{lem:window} applies whenever the windows have periods $P$ with $2P<M$, and in many more cases. For $p=11$ the period-based lemma fails at $N=600$, where windows of period $266$ do not fit, and at $N=1000$, where windows of period $798$ do not fit. Lemma~\ref{lem:window} applies with $N=600$.
+\end{remark}
+
+\section{The computation}\label{sec:comp}
+
+Since $X_p$ and the set of NV words are invariant under multiplication by $\F_p^\times$, we count words with $w_0=1$ and multiply by $p-1$.
+
+\subsection{Enumeration}
+For a word $w$ of length $n$ let $d_k=(T^kw)_{n-1-k}$, $0\le k<n$, be the last diagonal of its difference table. Appending a letter $x$ produces the new last diagonal $d'_0=x$, $d'_k=d'_{k-1}-d_{k-1}$, that is, $d'_k=x-(d_0+\dots+d_{k-1})$. Hence, for NV $w$, the word $wx$ is NV if and only if
+\[
+x\notin\{0\}\cup\{d_0+\dots+d_{k-1}:\ 1\le k\le n\}.
+\]
+A depth-first search based on this rule enumerates all NV words of a given length. We wrote two independent implementations. The first, in C, computes the prefix sums directly and identifies the prefixes of length $520$ by a $64$-bit hash. The second, in C++, computes the forbidden set blockwise using $T^{p^e}=S^{p^e}-I$ \cite[Lemma~2.1]{M}, identifies prefixes through the search tree itself, without hashing, and also performs the backward check below and stores the prefixes. They agree on all the counts and on the linear complexity histogram below. The values of $a_{11}(n)$ for $n\le40$ were computed by a third, parallel counting program; they agree with a brute-force count for $n\le6$.
+
+\subsection{Linear complexity of the windows}
+We take $N=600$, $E=80$, $\tau=60$, so $M=460$. With $w_0=1$ the search tree, whose nodes are the NV words of length at most $600$, has $178\,520\,243\,264$ nodes. It finds $8\,606\,670$ NV words of length $600$, which have $6\,148\,796$ distinct prefixes of length $520$. Each of the latter extends to an NV word of length $601$. For each prefix we computed $\LC(w[60,520))$ by the Berlekamp--Massey algorithm. The maximum is $25$, attained by $220$ prefixes (with $w_0=1$), and the most frequent values are $11$ and $12$. In particular $2\LC<460$ always, so Lemma~\ref{lem:window} applies.
+
+For each prefix we also recorded two facts about the shortest LFSR $C=(c_1,\dots,c_L)$ of $w[60,520)$. First, $c_L\ne0$. Second, running the relation backwards inside $w[0,520)$, $C$ already generates $w[t,520)$ for some $t\le11$.
+
+\begin{corollary}\label{cor:cand}
+Every $u\in X_{11}$ with $u_0=1$ is one of the following $6\,148\,796$ \emph{candidates}: take a prefix $w[0,520)$ as above, with its LFSR $C$ and its $t\le11$, and continue it by the relation of $C$. Each candidate $v$ has the property that $v[t,\infty)$ is generated by an LFSR of length at most $25$ with $c_L\ne0$, and is therefore purely periodic.
+\end{corollary}
+
+\begin{proof}
+If $u\in X_{11}$, then $u[0,600)$ is an NV word of length $600$, so $u[0,520)$ is one of the prefixes. By Lemma~\ref{lem:window}, $u[60,\infty)$ is generated by $C$, so $u$ is the candidate built from $u[0,520)$. For a candidate $v$, the relation of $C$ holds on $v[t,520)$ by the backward check, and beyond $520$ by construction. Since $c_L\ne0$, the relation can be solved for $v_{j-L}$, so the state map $(v_{j-L},\dots,v_{j-1})\mapsto(v_{j-L+1},\dots,v_j)$ is a bijection of the finite set $\F_{11}^L$. Hence the sequence of states, and with it $v[t,\infty)$, is purely periodic.
+\end{proof}
+
+Corollary~\ref{cor:cand} already proves that every NV sequence over $\F_{11}$ is eventually periodic, and that $|X_{11}|\le61\,487\,960$.
+
+\section{Determination of \texorpdfstring{$X_{11}$}{X11}}\label{sec:closure}
+
+A candidate need not be NV, since only its first $600$ terms were tested. We decide which candidates are NV by a closure argument. For a sequence $v$ with $v_0\ne0$ let $\bar v=v_0^{-1}v$.
+
+\begin{lemma}\label{lem:closure}
+Let $\mathcal C$ be a set of sequences over $\F_p$ with first term $1$ that contains $\{u\in X_p:u_0=1\}$. Let $\mathcal Y\subseteq\mathcal C$ be the largest subset such that for every $y\in\mathcal Y$ the first terms of $Sy$ and $Ty$ are nonzero and $\overline{Sy},\overline{Ty}\in\mathcal Y$. Then $\mathcal Y=\{u\in X_p:u_0=1\}$.
+\end{lemma}
+
+\begin{proof}
+The largest such subset exists, because a union of subsets with this property has it. The set $\{u\in X_p:u_0=1\}$ has the property, since $X_p$ is invariant under $S$, $T$ and scalars. Conversely, if $y\in\mathcal Y$ then by induction $T^kS^iy$ is a nonzero multiple of an element of $\mathcal Y$ for all $i,k\ge0$, so $(T^ky)_i\ne0$.
+\end{proof}
+
+The set $\mathcal Y$ is computed by repeatedly deleting the elements $y$ that violate the condition. To recognise $\overline{Sv}$ and $\overline{Tv}$ among the candidates we use the first $120$ terms as a key. Each candidate is generated from the index $11$ on by an LFSR of length at most $25$. So are $Sv$, from the index $10$, and $Tv$, from the index $11$, since the relation commutes with $T$. By Lemma~\ref{lem:unique} two such sequences that agree on $[0,120)$, and hence on $[11,120)$, of length $109\ge50$, are equal. Thus keys identify candidates exactly; in particular the $6\,148\,796$ keys are distinct, as we checked. For the same reason it suffices to store the first $128$ letters of each candidate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every candidate $v$ the first terms of $Sv$ and $Tv$ are nonzero, and $\overline{Sv}$, $\overline{Tv}$ are again candidates. So no candidate is deleted, and by Lemma~\ref{lem:closure} all of them lie in $X_{11}$. This gives $|X_{11}|=10\cdot6\,148\,796=61\,487\,960$ and, with Corollary~\ref{cor:cand}, part (1). Part (3) is the statement that every prefix is the prefix of its candidate.
+
+For part (2) we computed, for each $u\in X_{11}$, a shortest LFSR of $u[11,128)$. It has length at most $25$, and by Lemma~\ref{lem:unique} it generates $u[11,\infty)$. We iterated it until the state of length $L$ at the index $11$ recurred, which gives the minimal period $P$ of $u[11,\infty)$. The preperiod is the least $t$ with $u_j=u_{j+P}$ for all $j\ge t$. The purely periodic sequences are those on a cycle of the map $u\mapsto\overline{Su}$ on $X_{11}$. Such a $u$ is of shift type if and only if $\overline{Tu}$ lies on the same cycle, and then the least $j$ and the constant $c$ with $Tu=cS^ju$ can be read off the cycle. The minimal polynomials were factored over $\F_{11}$ with SymPy.
+
+For part (4), let $w$ be an NV word of length $n\ge600$. By Lemma~\ref{lem:window}, $w[60,n-80)$ is generated by the LFSR of $w[60,520)$, and so is the candidate $v$ built from $w[0,520)$. Hence $w[0,n-80)=v[0,n-80)$. The reversal $w^R$ of $w$ is also NV \cite{M}, so in the same way $w^R[0,n-80)=v'[0,n-80)$ for some $v'\in X_{11}$. Now $v'[80,n-80)$ is the reversal of $w[80,n-80)$, which is determined by $v$. Since $n-80\ge130$, two elements of $X_{11}$ that agree on $[80,130)$ agree from the index $80$ on by Lemma~\ref{lem:unique}, and hence from the index $11$ on, because both are purely periodic from there. So $v'[11,\infty)$ is determined by $v$. Grouping $X_{11}$ by the tails $u[11,\infty)$, with the first $61$ terms of the tail as a key, shows that at most $F=261$ sequences of $X_{11}$ share a tail. Since $w$ consists of $v[0,n-80)$ followed by the reversal of $v'[0,80)$, we get $a_{11}(n)\le261\,|X_{11}|=16\,048\,357\,560$. For $n\le40$ the values $a_{11}(n)$ were computed directly; the largest is $a_{11}(22)$. For $41\le n\le600$, the search tree of Section~\ref{sec:comp} contains every NV word of length at most $600$ with $w_0=1$ exactly once, so
+\[
+\sum_{n=41}^{600}a_{11}(n)=10\cdot178\,520\,243\,264-\sum_{n=1}^{40}a_{11}(n)=48\,309\,357\,270<a_{11}(22).
+\]
+\end{proof}
+
+\subsection*{Checks}
+We ran the whole pipeline, with the same programs, for $p=7$ and $N=400$. It reproduces \cite[Theorem~1.6 and Table~1]{M} exactly: $|X_7|=59\,604$, $|\mathrm{Per}_7|=36\,978$, the counts by period, and the shift-type parameters $(c,j)$. For $p=7$ there are $9\,934$ prefixes with $w_0=1$, all of which survive. For $p=5$ (with $N=300$) and $p=3$ (with $N=200$) the search finds $10$ and $1$ prefixes with $w_0=1$, in agreement with $|X_5|=40$ and $|X_3|=2$; the maximal linear complexities are $2$ and $1$. For $p=11$ we also took $330$ elements of $X_{11}$: $300$ at random, $15$ of linear complexity $\ge24$ and $15$ of period $798$. For each we generated $3000$ terms and computed the full difference triangle of the word of length $3000$; no zero occurs. The counts of NV words of length $600$ and of prefixes of length $520$ were obtained by both implementations of the search. One of them groups the words by their prefix through the search tree itself, so no hashing is involved. The linear complexity histograms of the two implementations coincide. Finally, an independent re-implementation of the closure step and of the statistics of part (2), with keys of length $64$ and a direct test of $Tu=cS^ju$, gave identical results.
+
+The computation for $p=11$ takes about $4.4$ CPU hours for the search with Berlekamp--Massey, about $17$ minutes of wall time on $16$ threads, and one minute for the closure.
+
+\section{Two families of shift-type recurrences}\label{sec:family}
+
+\begin{proposition}\label{prop:family}
+Let $p\ge5$ be prime and $f_p(t)=t^{p+1}-t+1\in\F_p[t]$.
+\begin{enumerate}
+\item $f_p$ is squarefree and all its roots lie in $\F_{p^3}$. If $p\equiv2\pmod 3$, then $f_p$ is a product of $(p+1)/3$ distinct irreducible cubics. If $p\equiv1\pmod3$, then $f_p=(t^2-t+1)\,g$ with $g$ a product of $(p-1)/3$ distinct irreducible cubics, and $t^2-t+1$ splits over $\F_p$.
+\item Every solution of $u_{i+p+1}=u_{i+1}-u_i$ over $\F_p$ is purely periodic with period dividing $p^3-1$. It satisfies $Tu=S^{p+1}u$, and so it is NV if and only if all its terms are nonzero.
+\item The reciprocal polynomial of $f_p$ is $t^{p+1}-t^p+1=f_p(1-t)$. A purely periodic sequence is NV if and only if its reversal is, and reversal exchanges the solutions of the recurrences with characteristic polynomials $f_p$ and $t^{p+1}-t^p+1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) We have $f_p'=(p+1)t^p-1=t^p-1=(t-1)^p$ and $f_p(1)=1$, so $\gcd(f_p,f_p')=1$. Let $\omega$ be a root in $\overline{\F}_p$. Then $\omega\ne0,1$ and $\omega^p=(\omega-1)/\omega=\varphi(\omega)$, where $\varphi(z)=1-1/z$. Since the Frobenius commutes with $\varphi$, $\omega^{p^2}=\varphi^2(\omega)=-1/(\omega-1)$ and $\omega^{p^3}=\varphi^3(\omega)=\omega$. (Each step is defined because $\varphi$ maps $\overline{\F}_p\setminus\{0,1\}$ to itself.) So $\omega\in\F_{p^3}$, and its degree is $1$ or $3$. Degree $1$ means $\varphi(\omega)=\omega$, that is $\omega^2-\omega+1=0$ with $\omega\in\F_p$. This happens exactly when $p\equiv1\pmod 3$, and then both roots of $t^2-t+1$ are roots of $f_p$, since $\omega^{p+1}=\omega^2=\omega-1$. The rest follows by counting degrees.
+
+(2) Since $f_p$ is squarefree with roots in $\F_{p^3}^\times$, it divides $t^{p^3-1}-1$, so $S^{p^3-1}u=u$ for every solution. The recurrence says $(Tu)_i=u_{i+1}-u_i=u_{i+p+1}$. The last claim is \cite[Theorem~1.4(2)]{M}: $T^ku=S^{(p+1)k}u$, so every entry of the table is a term of $u$.
+
+(3) In characteristic $p$, $(1-t)^{p+1}-(1-t)+1=(1-t^p)(1-t)+t=t^{p+1}-t^p+1$. For a sequence $u$ of period $P$ let $\tilde u_i=u_{P-1-i}$ (indices modulo $P$). Then $(T\tilde u)_i=-(Tu)_{P-2-i}$, and by induction $T^k\tilde u$ is $(-1)^k$ times the reversal of $T^ku$, shifted by $k$. So $\tilde u$ is NV if and only if $u$ is. If $u$ satisfies a recurrence with characteristic polynomial $m$, then $\tilde u$ satisfies the one with the reciprocal polynomial.
+\end{proof}
+
+Part (1) can also be deduced from the results of Bluher \cite{Bl} on the polynomials $x^{q+1}+ax+b$; we have included the short direct proof.
+
+For $p=11$, $f_{11}=t^{12}-t+1$ is the product of the four irreducible cubics $t^3-3t+1$, $t^3+5t^2+3t+1$, $t^3-4t^2+t+1$ and $t^3-t^2-2t+1$, and $t$ has order $266$ modulo $f_{11}$ and order $798=\operatorname{lcm}(266,6)$ modulo $(t^2-t+1)f_{11}$. By Theorem~\ref{thm:main} the recurrence $u_{i+12}=u_{i+1}-u_i$ has exactly $3\,523\,170$ NV solutions over $\F_{11}$, all of minimal period $266$, and so does its reversal $u_{i+12}=u_{i+11}-u_i$. Together they are all $7\,046\,340$ NV sequences of period $266$. The $23\,940$ sequences of period $798$ satisfy $Tu=S^{278}u$ or $Tu=S^{122}u$. Indeed $t^{278}\equiv t-1$ modulo $(t^2-t+1)f_{11}$, and $t^{122}\equiv t-1$ modulo $(t^2-t+1)(t^{12}-t^{11}+1)$. For $p=7$, $f_7=(t+2)(t-3)$ times two cubics \cite{M}. For $p=5$ the roots of $f_5$ lie in $\F_{125}\setminus\F_5$. Their orders divide $124=4\cdot31$, and the elements of $\F_{125}^\times$ of order dividing $4$ form $\F_5^\times$, so the orders are divisible by $31$ (in fact they equal $62$). Hence every nonzero solution has a period divisible by $31$, and none is NV, since $X_5$ only has periods $2,4,6$. We do not know whether $f_p$ has NV solutions for every $p\ge7$.
+
+\begin{proposition}\label{prop:family2}
+Let $p$ be an odd prime and $g_p(t)=t^p+t-1\in\F_p[t]$.
+\begin{enumerate}
+\item $g_p$ is squarefree and all its roots lie in $\F_{p^2}$: $g_p=(t-\tfrac12)\,h$ with $h$ a product of $(p-1)/2$ distinct irreducible quadratics.
+\item Every solution of $u_{i+p}=u_i-u_{i+1}$ over $\F_p$ is purely periodic with period dividing $p^2-1$. It satisfies $Tu=-S^pu$, and so it is NV if and only if all its terms are nonzero.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $g_p'=1$, so $g_p$ is squarefree, and $g_p(\tfrac12)=\tfrac12+\tfrac12-1=0$. For a root $\omega$, $\omega^p=1-\omega$, so the Frobenius acts on the roots as the involution $z\mapsto1-z$. Hence $\omega^{p^2}=\omega$, and $\omega\in\F_p$ only if $\omega=1-\omega$, that is $\omega=\tfrac12$. (2) As in Proposition~\ref{prop:family}, using $g_p(0)=-1$ and $(Tu)_i=u_{i+1}-u_i=-u_{i+p}$, so that $T^ku=(-1)^kS^{pk}u$.
+\end{proof}
+
+For $p=11$, $g_{11}=(t-6)\Phi_6(t^2-t+4)(t^2-t-3)(t^2-t-4)(t^2-t-5)$, and the orders of $t$ modulo these factors are $10,6,60,120,120,40$. By Theorem~\ref{thm:main} the recurrence $u_{i+11}=u_i-u_{i+1}$ has exactly $1\,246\,110$ NV solutions over $\F_{11}$. Of these, $1\,245\,120$ have period $120$, and the others have periods $6$ (the $90$ sequences of the Eisenstein family of \cite{M}), $10$, $30$, $40$ and $60$ ($10$, $150$, $80$ and $660$ sequences). The reversed recurrence $u_{i+11}=u_{i+10}+u_i$, with characteristic polynomial $t^{11}-t^{10}-1$, behaves in the same way, and the two families share only the Eisenstein sequences. For $p=7$ the solutions of $u_{i+7}=u_i-u_{i+1}$ are the shift-type sequences with $(c,j)=(6,7)$ of period $48=7^2-1$ in \cite[Remark~4.2]{M}.
+
+\section{Remarks and open problems}
+
+\begin{enumerate}
+\item The maximal linear complexity of the windows $w[\tau,N-E)$ of NV words is $1,2,15,25$ for $p=3,5,7,11$, with $(N,E,\tau)=(200,40,30)$, $(300,80,60)$, $(400,80,60)$ and $(600,80,60)$ respectively. A bound of the form ``every NV word of length $N(p)$ has a central window of linear complexity at most $f(p)$, with $2f(p)$ smaller than the window'' would prove \cite[Conjecture~1.7]{M} for all $p$, by Lemma~\ref{lem:window}. We do not know how to relate the NV condition to the Hankel determinants that control linear complexity.
+\item For $p=13$ we computed $a_{13}(n)$ for $n\le15$. The value $a_{13}(15)=1\,792\,160\,712\,624$ is about $100$ times $a_{11}(15)$, and the counts are still growing fast. A rough extrapolation suggests a maximum of order $10^{14}$ to $10^{15}$, so the same search would take days on a desktop computer.
+\item Identify the one-sided sequences $u\in\F_p^{\N}$ with $\F_p((t^{-1}))/\F_p[t]$ via $u\mapsto\sum_iu_it^{-i-1}$. Then $S$ and $T$ become multiplication by $t$ and by $t-1$, and $X_p$ is a closed subset invariant under both that avoids the open set $\{u_0=0\}$. Conjecture~1.7 of \cite{M} is thus a rigidity statement for closed sets invariant under multiplication by $t$ and $t-1$, reminiscent of Furstenberg's $\times2\times3$ problem \cite{Fu}. Equivalently, the difference table of $u$ is a configuration without zeros of the $\F_p$-version of Ledrappier's three-dot system \cite{L}. A proof would have to use the condition $u_0\ne0$ in an essential way, since closed sets invariant under $t$ and $t-1$ can be large, for example the whole space.
+\end{enumerate}
+
+\section*{Data and code}
+The programs and their output are distributed with this note. They comprise the two depth-first searches with Berlekamp--Massey, the closure and statistics program, and the logs, the minimal polynomials and the counts $a_{11}(n)$.
+
+\begin{thebibliography}{9}
+\bibitem{Bl} A.~W.~Bluher, On $x^{q+1}+ax+b$, \emph{Finite Fields Appl.} \textbf{10} (2004), 285--305.
+\bibitem{B} E.~R.~Berlekamp, \emph{Algebraic Coding Theory}, McGraw-Hill, New York, 1968.
+\bibitem{FW} N.~J.~Fine and H.~S.~Wilf, Uniqueness theorems for periodic functions, \emph{Proc. Amer. Math. Soc.} \textbf{16} (1965), 109--114.
+\bibitem{Fu} H.~Furstenberg, Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation, \emph{Math. Systems Theory} \textbf{1} (1967), 1--49.
+\bibitem{L} F.~Ledrappier, Un champ markovien peut \^etre d'entropie nulle et m\'elangeant, \emph{C. R. Acad. Sci. Paris S\'er. A-B} \textbf{287} (1978), A561--A563.
+\bibitem{Ma} J.~L.~Massey, Shift-register synthesis and BCH decoding, \emph{IEEE Trans. Inform. Theory} \textbf{15} (1969), 122--127.
+\bibitem{M} E.~A.~Pupaza Mateica, Difference tables that never vanish modulo a prime, preprint, 2026.
+\end{thebibliography}
+
+\end{document}
